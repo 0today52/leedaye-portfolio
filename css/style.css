@@ -1,0 +1,1399 @@
+@charset "UTF-8";
+
+/* ===== Reset ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== Tokens ===== */
+/* 컨셉: 청량 그린티 (img/색상.png) */
+:root {
+  /* 청량 그린티 · 트렌드 */
+  /* 물: 파우더 블루에 그래스 그린을 살짝 섞은 청록빛 물색. Contact 끝 ~ 푸터에 씀
+     --water-deep은 흰 글씨가 잘 보이도록(대비 약 3:1) 조금 더 깊게 */
+  --water: color-mix(in srgb, var(--sub3) 72%, var(--point));
+  --water-deep: color-mix(in srgb, var(--water) 88%, var(--text));
+  --point: #4f8a3c;     /* 포인트 · 그래스 그린 - 버튼 · CTA · 강조 (MAIN) */
+  --sub1: #cde5b5;      /* 서브 1 · 피스타치오 - 카드 · 보조 요소 */
+  --sub2: #eaf2de;      /* 서브 2 · 민트 크림 - 아이콘 · 일러스트 */
+  --sub3: #8fb3c7;      /* 서브 3 · 파우더 블루 - 구분 · 장식 · 물 */
+  --bg: #fafdf7;        /* 배경 · 오프 화이트 */
+  --text: #21281a;      /* 폰트 · 제목 (Text 01) · 웜 블랙 */
+  --text-sub: #5c6751;  /* 폰트 · 본문 (Text 02) · 헌터 그린 */
+  --white: #fff;
+  /* Works 카드 · 푸터 LEEDAYE 폭 */
+  --grid: 1435px;
+  /* 반응형: 화면 양옆 여백, 헤더 높이 (아래 Responsive 블록에서 화면 크기별로 바꿈) */
+  --gutter: 64px;
+  --header-h: 86px;
+  --font-display: "Righteous", sans-serif;
+  --font-base: "Pretendard", sans-serif;
+}
+
+body {
+  min-width: 320px;
+  /* 섹션1과 같은 아주 옅은 입자감을 페이지 전체에 (섹션 2~4에서 보임) */
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-blend-mode: multiply;
+  color: var(--text);
+  font-family: var(--font-base);
+}
+
+/* ===== Header ===== */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--header-h);
+  padding: 0 120px 0 84px;
+  /* 젖빛 유리 */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--white) 28%, transparent) 0%, color-mix(in srgb, var(--bg) 12%, transparent) 100%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 50%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--white) 60%, transparent),   /* 위쪽 하이라이트 */
+    0 1px 0 color-mix(in srgb, var(--sub1) 45%, transparent),   /* 피스타치오 경계선 */
+    0 8px 24px color-mix(in srgb, var(--point) 6%, transparent);      /* 은은한 그림자 */
+}
+.logo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--point);
+}
+.gnb ul { display: flex; align-items: center; gap: 33px; }
+.gnb a { font-size: 27px; color: var(--text-sub); }
+/* Contact CTA 버튼 */
+.gnb .btn-cta {
+  display: inline-block;
+  padding: 8px 26px 9px;
+  border-radius: 999px;
+  background: var(--point);
+  color: var(--white);
+}
+
+/* ----- Header : Interaction ----- */
+/* 푸터(섹션6)가 화면에 들어오면 헤더가 위로 사라짐 (js/main.js가 .is-hidden) */
+.header { transition: transform .45s cubic-bezier(.22, .61, .36, 1); }
+.header.is-hidden { transform: translateY(-100%); }
+/* 메뉴: 마우스를 올리면 리프 그린 밑줄, 지금 보고 있는 섹션의 메뉴는 진하게 + 밑줄 유지 (js/main.js가 .is-current) */
+.gnb a:not(.btn-cta) {
+  position: relative;
+  transition: color .3s ease;
+}
+.gnb a:not(.btn-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--point);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s cubic-bezier(.22, .61, .36, 1);
+}
+.gnb a:not(.btn-cta):hover,
+.gnb a:not(.btn-cta).is-current { color: var(--text); }
+.gnb a:not(.btn-cta):hover::after,
+.gnb a:not(.btn-cta):focus-visible::after,
+.gnb a:not(.btn-cta).is-current::after { transform: scaleX(1); }
+/* Contact 버튼: 마우스를 올리면 살짝 떠오르며 진해짐 */
+.gnb .btn-cta {
+  transition: transform .3s ease, background-color .3s ease, box-shadow .3s ease;
+}
+.gnb .btn-cta:hover,
+.gnb .btn-cta:focus-visible {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--point) 82%, var(--text));
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--point) 35%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .header, .gnb a, .gnb a::after { transition: none; }
+  .gnb .btn-cta:hover { transform: none; }
+}
+
+/* ===== Section 1 : Hero ===== */
+.hero {
+  position: relative;
+  height: 1316px;
+  text-align: center;
+  overflow: hidden;
+  /* 배경색·입자감은 body가 담당 → 페이지 전체가 같은 바탕으로 이어짐 */
+}
+/* 숨 쉬는 배경: 번짐 3개가 각자 천천히 떠다님 */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+/* 배경·노이즈를 아래쪽에서 서서히 지워 다음 섹션과 경계 없이 이어지게 */
+.hero-bg {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+.hero-bg::before,
+.hero-bg::after { will-change: transform; }
+.hero-bg::before,
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+}
+/* 파우더 블루 - 왼쪽 위 */
+.hero-bg::before {
+  background: radial-gradient(ellipse 38% 34% at 22% 30%, color-mix(in srgb, var(--sub3) 45%, transparent), transparent 70%);
+  animation: drift-a 18s ease-in-out infinite alternate;
+}
+/* 피스타치오 - 오른쪽 아래 */
+.hero-bg::after {
+  background: radial-gradient(ellipse 36% 32% at 80% 58%, color-mix(in srgb, var(--sub1) 85%, transparent), transparent 70%);
+  animation: drift-b 22s ease-in-out infinite alternate;
+}
+/* 피스타치오 - 위쪽 가운데 (옅게) */
+.hero-bg {
+  background: radial-gradient(ellipse 30% 26% at 60% 8%, color-mix(in srgb, var(--sub1) 50%, transparent), transparent 70%);
+  /* 움직이지 않음: 이 레이어엔 아래쪽 마스크가 걸려 있어서, 움직이면 오른쪽·위 끝 색이 잘려 사라짐 */
+}
+@keyframes drift-a {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(4%, 3%) scale(1.06); }
+  100% { transform: translate(7%, -2%) scale(.97); }
+}
+@keyframes drift-b {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-5%, -3%) scale(1.05); }
+  100% { transform: translate(-3%, 4%) scale(1.08); }
+}
+.hero-inner { position: relative; z-index: 2; }
+.hero-inner { padding-top: 426px; }
+/* 이름·직함 라벨: 작게, 자간 넓게, 가운데 그린 점으로 구분 → 문장이 주인공 */
+.hero-sub {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .2em;
+  color: var(--text-sub);
+}
+.hero-sub span + span {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.hero-sub span + span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--point);
+}
+/* 새 시안: 세 줄 모두 같은 크기, 강조 없음 */
+.hero-txt {
+  margin-top: 34px;
+  font-size: 48px;         /* 시안 40px보다 키움 (문장이 첫 화면의 주인공) */
+  font-weight: 600;        /* SemiBold: 또렷하되 무겁지 않게 */
+  line-height: 1.52;       /* 시안 줄 간격 비율 유지 */
+  color: color-mix(in srgb, var(--text) 55%, var(--text-sub));   /* 웜 블랙보다 조금 연한 녹차빛 먹색 */
+}
+.hero-txt span { display: block; }
+/* 「스며드는」 강조: 글자 색은 다른 글자와 같게, Bold + 형광펜처럼 두껍게 칠한 피스타치오 띠 */
+.hero-txt .soak {
+  display: inline;
+  position: relative;
+  font-weight: 700;
+}
+.hero-txt .soak::before {
+  content: "";
+  position: absolute;
+  left: -.12em;
+  right: -.12em;
+  bottom: .04em;
+  z-index: -1;               /* 글자 뒤 */
+  height: .7em;              /* 글자 높이의 약 70% */
+  border-radius: .2em .35em .25em .3em;   /* 손으로 그은 듯 살짝 고르지 않게 */
+  background: color-mix(in srgb, var(--sub1) 90%, transparent);
+  transform: rotate(-1.2deg);
+  transform-origin: left center;
+}
+/* 세로선 (JS 없을 때만): 문구 바로 아래 */
+.hero-line {
+  display: block;
+  width: 1px;
+  height: clamp(120px, 20vh, 260px);
+  margin: 72px auto 0;
+  background: linear-gradient(to bottom, transparent, var(--sub3) 25%, var(--point));
+}
+.js .hero-line { display: none; }
+/* 이어지는 세로선: 히어로 문구 아래 → About 제목 위까지 (위치는 js/main.js가 계산) */
+.flow-line {
+  position: absolute;
+  left: 50%;
+  z-index: 3;
+  width: 1px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--sub1) 8%);
+}
+html:not(.js) .flow-line { display: none; }
+/* 스크롤한 만큼 초록으로 채워지는 부분 */
+.flow-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--fill, 0px);
+  background: linear-gradient(to bottom, transparent, var(--sub3) 6%, var(--point));
+}
+
+/* 유리잔에 맺힌 물방울(결로): js/main.js가 .hero-dew 안에 .dew를 흩뿌림. 배경 번짐 위, 문장 아래 */
+.hero-dew {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.dew {
+  position: absolute;
+  width: var(--s);
+  height: calc(var(--s) * 1.08);                         /* 아래쪽이 살짝 처진 물방울 */
+  border-radius: 50% 50% 48% 48% / 54% 54% 46% 46%;
+  background:
+    radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--white) 95%, transparent) 0 10%, transparent 24%),   /* 빛 반사 */
+    radial-gradient(circle at 58% 80%, color-mix(in srgb, var(--white) 55%, transparent) 0, transparent 38%),       /* 아래쪽 맑은 물빛 */
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--sub2) 30%, transparent) 35%,
+                                       color-mix(in srgb, var(--sub3) 38%, transparent) 100%);                       /* 물방울 몸통 */
+  box-shadow:
+    inset -1px -2px 3px color-mix(in srgb, var(--sub3) 35%, transparent),
+    inset 1px 1px 2px color-mix(in srgb, var(--white) 60%, transparent),
+    0 2px 3px color-mix(in srgb, var(--text) 10%, transparent);                                                     /* 유리 표면에 진 그림자 */
+  opacity: var(--o, 1);
+}
+
+/* ----- Section 1 : Interaction ----- */
+/* 1) 첫 화면 등장: 잉크가 종이에 스며들듯, 흐릿하게 번진 상태에서 또렷해짐 (위에서부터 차례로) */
+.hero-sub,
+.hero-txt .line1,
+.hero-txt .line2,
+.hero-txt .line3 {
+  animation: seep 1.4s cubic-bezier(.22, .61, .36, 1) both;
+}
+.hero-sub        { animation-delay: .2s; }
+.hero-txt .line1 { animation-delay: .5s; }
+.hero-txt .line2 { animation-delay: .8s; }
+.hero-txt .line3 { animation-delay: 1.1s; }
+@keyframes seep {
+  from { opacity: 0; filter: blur(14px); }
+  60%  { opacity: 1; }
+  to   { opacity: 1; filter: blur(0); }
+}
+/* 물방울: 하나둘 천천히 맺히듯 나타남 (각자 다른 지연 --d) */
+.dew { animation: dew-in 1.6s cubic-bezier(.22, .61, .36, 1) var(--d, 0s) both; }
+.dew--slide { animation: none; }   /* 흘러내리는 물방울은 JS가 움직임 */
+/* 흘러내린 물방울이 닿은 자리: 반죽에 물이 배어든 듯한 둥근 얼룩 (JS가 번지게 했다가 사라지게) */
+.dew-soak {
+  position: absolute;
+  width: var(--s);
+  height: calc(var(--s) * .7);          /* 표면에 납작하게 퍼진 모양 */
+  border-radius: 50%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--sub3) 15%, transparent) 0,
+    color-mix(in srgb, var(--sub3) 7%, transparent) 55%,
+    color-mix(in srgb, var(--sub3) 13%, transparent) 80%,    /* 젖은 얼룩 가장자리가 살짝 진하게 */
+    transparent 100%);
+}
+/* 흘러내리는 물방울 위에 붙은 짧고 옅은 꼬리 (물방울과 같이 움직임) */
+.dew--slide::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 55%;
+  width: 34%;
+  height: 180%;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: linear-gradient(to top,
+    color-mix(in srgb, var(--white) 35%, transparent),
+    transparent);
+}
+@keyframes dew-in {
+  from { opacity: 0; transform: scale(.4); }
+  to   { opacity: var(--o, 1); transform: none; }
+}
+/* 「스며드는」 형광펜: 문장이 다 나온 뒤 왼쪽에서 오른쪽으로 한 번 쓱 */
+.hero-txt .soak::before { animation: highlight .8s cubic-bezier(.65, 0, .35, 1) 2.2s both; }
+@keyframes highlight {
+  from { transform: rotate(-1.2deg) scaleX(0); }
+  to   { transform: rotate(-1.2deg) scaleX(1); }
+}
+/* 2) 세로선이 위에서 아래로 그려짐 → 이후 스크롤하면 초록이 아래로 채워지며 About까지 이어짐 */
+.flow-line {
+  transform-origin: top;
+  animation: draw-line 1.2s cubic-bezier(.65, 0, .35, 1) 2.8s both;
+}
+@keyframes draw-line {
+  from { transform: translateX(-50%) scaleY(0); }
+  to   { transform: translateX(-50%) scaleY(1); }
+}
+/* 움직임 줄이기 설정한 사용자: 애니메이션 없이 최종 상태로 */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg, .hero-bg::before, .hero-bg::after,
+  .hero-sub, .hero-txt .line1, .hero-txt .line2, .hero-txt .line3, .hero-txt .soak::before, .dew,
+  .flow-line {
+    animation: none;
+  }
+}
+
+/* ===== Common : Section title ===== */
+.sec-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 92px;
+  line-height: 1;
+  text-align: center;
+  color: var(--point);
+}
+
+/* ===== Section 2 : About (2-1 Education / 2-2 Certificate) ===== */
+/* 오른쪽 위 구석에 아주 옅은 민트 번짐 (움직이지 않음). 고정 화면 안에 있어 스크롤해도 같이 머묾 */
+.about-sticky {
+  background: radial-gradient(ellipse 30% 26% at 88% 32%, color-mix(in srgb, var(--sub2) 70%, transparent), transparent 70%);
+}
+.about {
+  padding: 162px 0 194px;
+}
+.about-panels { margin-top: 222px; }
+.about-block {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.about-sticky { padding-left: var(--gutter); padding-right: var(--gutter); }
+/* JS가 없을 때는 두 목록을 위아래로 나란히 */
+.about-block + .about-block { margin-top: 140px; }
+.about-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 4px 18px;
+  border-bottom: 2px solid var(--text-sub);
+}
+.about-head .en {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+.about-head .ko {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+/* 영문 · 국문 사이 작은 세로 구분선 */
+.about-head .ko::before {
+  content: "";
+  width: 1px;
+  height: 12px;
+  background: var(--text-sub);
+}
+.about-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  margin: 0 10px;
+  padding: 21px 30px 17px 44px;
+  border-bottom: 1px solid var(--sub1);
+}
+/* 타임라인: 날짜 왼쪽 세로선 + 점 (섹션1 세로선·물방울과 이어지는 느낌) */
+.about-list li::before,
+.about-list li::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  transform: translateX(-50%);
+}
+.about-list li::before {           /* 세로선 */
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--sub1);
+}
+.about-list li:first-child::before { top: 38px; }
+.about-list li:last-child::before  { bottom: auto; height: 38px; }
+.about-list li::after {            /* 점 */
+  top: 33px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--point);
+  border-radius: 50%;
+  background: var(--bg);
+}
+/* 가장 최근 항목: 채운 점 + 민트 번짐 */
+/* JS 없을 때: 가장 최근 항목만 채운 점 (JS가 있으면 움직이는 점 .about-bead가 대신함) */
+html:not(.js) .about-list li:first-child::after {
+  background: var(--point);
+  box-shadow: 0 0 0 5px var(--sub2);
+}
+.about-list time {
+  padding-top: 6px;
+  font-size: 23px;
+  line-height: 1;
+  color: var(--text-sub);
+}
+.about-item strong {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.34;
+  color: var(--text);
+}
+.about-item p {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--text-sub);
+}
+
+/* ----- Section 2 : Interaction ----- */
+/* 섹션을 화면에 고정하고, 스크롤 진행도에 따라 목록만 교체 (js/main.js가 .is-active 토글) */
+.js .about {
+  height: 360vh;           /* 고정된 채로 스크롤할 거리 (항목 7개를 한 칸씩) */
+  padding: 0;
+}
+.js .about-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  padding-top: var(--header-h);   /* 고정 헤더 높이만큼 */
+}
+.js .about-panels {
+  display: grid;
+  margin-top: clamp(60px, 11vh, 222px);
+}
+.js .about-block {
+  grid-area: 1 / 1;        /* 두 목록을 같은 자리에 겹침 */
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s ease, visibility 0s linear .5s;
+}
+.js .about-block + .about-block { margin-top: 0; }
+.js .about-block.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s ease;
+}
+/* 바뀔 때 제목줄과 항목이 차례로 떠오름 */
+.js .about-head,
+.js .about-list li {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.22, .61, .36, 1);
+}
+.js .is-active .about-head,
+.js .is-active .about-list li {
+  opacity: 1;
+  transform: none;
+}
+.js .is-active .about-list li:nth-child(1) { transition-delay: .1s; }
+.js .is-active .about-list li:nth-child(2) { transition-delay: .18s; }
+.js .is-active .about-list li:nth-child(3) { transition-delay: .26s; }
+.js .is-active .about-list li:nth-child(4) { transition-delay: .34s; }
+/* 스크롤하면 녹색 점이 항목을 따라 한 칸씩 내려가고, 지나온 선은 초록으로 채워짐 */
+.about-list { position: relative; }
+.about-bead,
+.about-fill {
+  position: absolute;
+  left: 24px;              /* li 바깥여백 10px + 점 위치 14px */
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.about-fill {
+  top: 38px;               /* 첫 점 중심부터 */
+  width: 1px;
+  height: var(--fill, 0px);
+  background: var(--point);
+  transform: translateX(-50%);
+  transition: height .55s cubic-bezier(.65, 0, .35, 1);
+}
+.about-bead {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--point);
+  box-shadow: 0 0 0 5px var(--sub2);
+  transform: translate(-50%, var(--y, 32px));
+  transition: transform .55s cubic-bezier(.65, 0, .35, 1);
+}
+/* 지나온 항목의 점은 채워짐 */
+.about-list li::after { transition: background-color .3s ease; }
+.about-list li.is-past::after { background: var(--point); }
+@media (prefers-reduced-motion: reduce) {
+  .js .about-block,
+  .js .about-head,
+  .js .about-list li,
+  .about-bead,
+  .about-fill,
+  .about-list li::after { transition: none; }
+}
+
+/* ===== Section 3 : Skills ===== */
+.skills {
+  /* 위: About 고정 화면 아래에 남는 여백(약 128px)을 빼서, 카드 위아래 간격이 눈으로 같게 360px */
+  padding: 232px var(--gutter) 360px;
+}
+.skills-card {
+  max-width: 1430px;
+  margin: 0 auto;
+  padding: 64px 44px 70px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--white) 30%, transparent);
+}
+.skills-title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 48px;
+  margin-top: 56px;
+}
+.skill {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.skill-name {
+  font-size: 30px;
+  line-height: 1;
+  color: var(--text-sub);
+}
+.skill-pct {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text);
+}
+/* 막대: 회색 트랙 + 퍼센트만큼 채움 */
+.skill-bar {
+  flex-basis: 100%;
+  height: 14px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: var(--sub1);
+  overflow: hidden;
+}
+.skill-bar span {
+  display: block;
+  width: var(--val);
+  height: 100%;
+  border-radius: inherit;
+  /* 섹션1 세로선과 같은 흐름: 스틸 블루 → 리프 그린 */
+  background: linear-gradient(to right, var(--sub3), var(--point));
+}
+
+/* ----- Section 3 : Interaction ----- */
+/* 섹션이 화면에 들어오면(js/main.js가 .is-in 추가) 막대가 0에서 차오름, 항목마다 살짝 늦게 */
+.js .skill-bar span {
+  width: 0;
+  transition: width 1.4s cubic-bezier(.22, .61, .36, 1);
+}
+.js .skills.is-in .skill-bar span { width: var(--val); }
+.js .skill:nth-child(2) .skill-bar span { transition-delay: .12s; }
+.js .skill:nth-child(3) .skill-bar span { transition-delay: .24s; }
+.js .skill:nth-child(4) .skill-bar span { transition-delay: .36s; }
+.js .skill:nth-child(5) .skill-bar span { transition-delay: .48s; }
+@media (prefers-reduced-motion: reduce) {
+  .js .skill-bar span { transition: none; }
+}
+
+/* ===== Section 4 : Works ===== */
+.works {
+  padding: 106px var(--gutter) 392px;
+  /* 왼쪽 아래 구석에 아주 옅은 페일 그린 번짐 (움직이지 않음) */
+  background: radial-gradient(ellipse 28% 26% at 8% 72%, color-mix(in srgb, var(--sub1) 65%, transparent), transparent 70%);
+}
+.works-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  max-width: 1552px;
+  margin: 0 auto;
+}
+.works-head .sec-title { text-align: left; }
+/* 필터 탭 */
+.works-tabs {
+  display: flex;
+  gap: 27px;
+  margin-bottom: -6px;     /* 제목 글자 밑선에 맞춤 */
+}
+.works-tabs button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--text-sub);
+  cursor: pointer;
+}
+.works-tabs button.is-active { color: var(--text); }
+/* 카드 3열 */
+.works-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 38px;
+  max-width: var(--grid);
+  margin: 71px auto 0;
+}
+.work[hidden] { display: none; }
+/* 카드 높이가 달라도(역할 태그 유무) 아래 구분선이 같은 높이에 오도록 */
+.work { display: flex; }
+.work-link {
+  flex: 1;
+  display: block;
+  /* 카드 아래 구분선은 사용자 요청으로 뺌 (img/스크린샷3.png) */
+}
+.work-thumb {
+  aspect-ratio: 453 / 443;
+  border-radius: 8px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--sub1) 55%, var(--bg));
+}
+.work-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.work-cat {
+  margin-top: 52px;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--text-sub);
+}
+.work-title {
+  margin-top: 12px;
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+/* 맡은 역할 태그 (예: 기획 / AI 디렉팅) */
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.work-tags li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--text-sub);
+  background: color-mix(in srgb, var(--sub1) 60%, transparent);
+}
+.work-date {
+  margin-top: 24px;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--text-sub);
+}
+
+/* ----- Section 4 : Interaction ----- */
+/* 카드 줄: 아래로 줄바꿈하지 않고 옆으로 넘기는 스와이퍼 (한 화면에 3장) */
+.works-list {
+  display: flex;
+  gap: 38px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  /* 포커스 테두리가 잘리지 않게 안쪽 여백(양옆 8px)을 두고, 그만큼 폭을 넓힘 */
+  max-width: calc(var(--grid) + 16px);
+  padding: 8px 8px 0;
+  scroll-padding: 0 8px;
+}
+.works-list::-webkit-scrollbar { display: none; }
+.works-list > .work {
+  flex: 0 0 calc((100% - 38px * 2) / 3);
+  scroll-snap-align: start;
+}
+.works-list.is-dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; user-select: none; }
+/* 진행 막대 + 화살표 */
+.works-nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  max-width: var(--grid);
+  margin: 48px auto 0;
+}
+.works-nav[hidden] { display: none; }
+.works-progress {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sub1) 70%, transparent);
+  overflow: hidden;
+}
+.works-progress span {
+  display: block;
+  width: var(--size, 33%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--point);
+  transform: translateX(var(--pos, 0%));
+  transition: transform .3s ease;
+}
+.works-arrows { display: flex; gap: 12px; }
+.works-arrows button {
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid var(--point);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--point);
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease, opacity .25s ease;
+}
+.works-arrows svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.works-arrows button:hover:not(:disabled) { background: var(--point); color: var(--white); }
+.works-arrows button:disabled { opacity: .3; cursor: default; }
+.works-arrows button:focus-visible { outline: 2px solid var(--point); outline-offset: 3px; }
+
+/* 카드에 마우스를 올리면 썸네일이 살짝 커지고 「상세정보 보기」가 떠오름 */
+.work-thumb { position: relative; }
+.work-thumb img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.work-more {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--point);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--point) 30%, transparent);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition: opacity .35s ease, transform .35s ease;
+  pointer-events: none;
+}
+.work-more::after { content: "+"; font-size: 20px; font-weight: 400; line-height: 1; }
+.work-link:hover .work-thumb img,
+.work-link:focus-visible .work-thumb img { transform: scale(1.04); }
+.work-link:hover .work-more,
+.work-link:focus-visible .work-more { opacity: 1; transform: translate(-50%, 0); }
+/* 카드 테두리(포커스 링)는 쓰지 않음: 팝업을 닫으면 카드에 초록 테두리가 남아서 사용자 요청으로 뺌.
+   키보드 포커스는 위 hover와 같은 효과(썸네일 확대 + 「상세정보 보기」)로 보임 */
+.work-link:focus, .work-link:focus-visible { outline: none; }
+
+/* 섹션 등장: 화면에 들어오면 제목·탭 → 카드(왼쪽부터 한 장씩) → 진행 막대 순서로 살짝 떠오름 (한 번만)
+   .js가 있을 때만 숨겨 두므로 JS가 꺼져 있으면 처음부터 보임 */
+.js .works-head,
+.js .works-list > .work,
+.js .works-nav {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+.js .works.is-in .works-head,
+.js .works.is-in .works-list > .work,
+.js .works.is-in .works-nav { opacity: 1; transform: none; }
+.js .works-list > .work:nth-child(1) { transition-delay: .2s; }
+.js .works-list > .work:nth-child(2) { transition-delay: .34s; }
+.js .works-list > .work:nth-child(n+3) { transition-delay: .48s; }   /* 4번째부터는 화면 밖이라 3번째와 같이 */
+.js .works-nav { transition-delay: .7s; }
+
+/* 상세 팝업 : 왼쪽 정보(분류 · 작품명 · 기간 · 기여도 · 링크) + 오른쪽 썸네일 */
+.work-modal {
+  width: min(1240px, calc(100% - 80px));
+  max-width: none;
+  max-height: calc(100vh - 80px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--text) 25%, transparent);
+  overflow: hidden;
+}
+.work-modal::backdrop {
+  background: color-mix(in srgb, var(--text) 45%, transparent);
+  backdrop-filter: blur(6px);
+}
+.work-modal-box {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 64px;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 72px 72px 72px 80px;
+}
+html.is-modal-open { overflow: hidden; }
+.work-modal-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sub1) 60%, var(--bg));
+  cursor: pointer;
+  transition: background .25s ease, transform .25s ease;
+}
+.work-modal-close svg { width: 22px; height: 22px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; vertical-align: middle; }
+.work-modal-close:hover { background: var(--sub1); transform: rotate(90deg); }
+.work-modal-close:focus { outline: none; }
+.work-modal-close:focus-visible { outline: 2px solid var(--point); outline-offset: 3px; }
+.work-modal-cat {
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--point);
+  font-weight: 600;
+}
+.work-modal-title {
+  margin-top: 14px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+/* 기간 · 기여도 */
+.work-modal-spec {
+  margin-top: 40px;
+  border-top: 1px solid color-mix(in srgb, var(--text-sub) 35%, transparent);
+}
+.work-modal-spec > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-sub) 35%, transparent);
+}
+.work-modal-spec > div[hidden] { display: none; }
+.work-modal-spec dt { font-size: 17px; color: var(--text-sub); }
+.work-modal-spec dd { font-size: 20px; line-height: 1.4; color: var(--text); }
+.work-modal-spec dd.is-empty { color: color-mix(in srgb, var(--text-sub) 60%, transparent); }
+/* 기여도: 숫자는 굵게, 뒤 설명은 보조 글자색 */
+.wm-val { color: var(--text-sub); }
+.wm-val b { font-weight: 600; color: var(--text); }
+/* 사용 툴 칩 */
+.wm-tool-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.wm-tool-list li {
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--text-sub) 30%, transparent);
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--text);
+  background: var(--white);
+}
+.work-modal-btn[hidden] { display: none; }
+.work-modal-spec .work-tags { margin-top: 10px; }
+/* 웹페이지 / 프로세스 페이지 링크 */
+.work-modal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
+.work-modal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 15px 26px;
+  border: 1.5px solid var(--point);
+  border-radius: 999px;
+  background: var(--point);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.work-modal-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.work-modal-btn:hover { background: color-mix(in srgb, var(--point) 85%, var(--text)); transform: translateY(-2px); }
+.work-modal-btn--line { background: transparent; color: var(--point); }
+.work-modal-btn--line:hover { background: color-mix(in srgb, var(--sub1) 45%, transparent); }
+/* 주소가 아직 없을 때: 누를 수 없게 흐리게 */
+.work-modal-btn.is-disabled {
+  border-color: color-mix(in srgb, var(--text-sub) 35%, transparent);
+  background: transparent;
+  color: color-mix(in srgb, var(--text-sub) 70%, transparent);
+  pointer-events: none;
+}
+.work-modal-btn.is-disabled svg { display: none; }
+/* 오른쪽 썸네일 */
+.work-modal-thumb {
+  aspect-ratio: 453 / 443;
+  border-radius: 14px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--sub1) 55%, var(--bg));
+}
+.work-modal-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.work-modal-links:not(:has(a:not([hidden]))) { display: none; }   /* 보여줄 링크가 하나도 없으면 줄째 숨김 */
+/* 이미지 여러 장: 잘리지 않게 통째로 보여줌 + 아래 작은 썸네일 */
+.work-modal-media.is-gallery .work-modal-thumb { aspect-ratio: 4 / 3; background: color-mix(in srgb, var(--sub2) 80%, var(--bg)); }
+.work-modal-media.is-gallery .work-modal-thumb img { object-fit: contain; }
+.work-modal-gallery {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+.work-modal-gallery[hidden] { display: none; }
+.work-modal-gallery button {
+  width: 88px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  opacity: .55;
+  transition: opacity .25s ease, border-color .25s ease;
+}
+.work-modal-gallery button img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.work-modal-gallery button:hover { opacity: .85; }
+.work-modal-gallery button[aria-pressed="true"] { opacity: 1; border-color: var(--point); }
+.work-modal-gallery button:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
+/* 열릴 때: 배경은 서서히, 팝업은 살짝 떠오르며 */
+.work-modal[open] { animation: modal-in .45s cubic-bezier(.2, .7, .2, 1); }
+.work-modal[open]::backdrop { animation: backdrop-in .35s ease; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+@keyframes backdrop-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .work-thumb img, .work-more, .work-modal-close, .work-modal-btn, .work-modal-gallery button, .works-arrows button, .works-progress span { transition: none; }
+  .works-list { scroll-behavior: auto; }
+  .work-link:hover .work-thumb img, .work-link:focus-visible .work-thumb img { transform: none; }
+  .work-modal[open], .work-modal[open]::backdrop { animation: none; }
+  .js .works-head, .js .works-list > .work, .js .works-nav { opacity: 1; transform: none; transition: none; }
+}
+
+/* ===== Section 5 : Contact ===== */
+/* 배경색(스노우 → 민트 → 스틸 블루)은 아래 Interaction 블록의 .contact-fill이 담당 */
+.contact {
+  padding: 318px 0 432px;
+}
+.contact-inner {
+  max-width: 1236px;
+  margin: 0 auto;
+}
+.contact-sticky { padding-left: var(--gutter); padding-right: var(--gutter); }
+.contact-sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--text-sub);
+}
+.contact-sub .spark {
+  width: 18px;
+  height: 18px;
+  fill: var(--point);
+}
+.contact-mail {
+  display: inline-block;
+  margin-top: 30px;
+  font-family: var(--font-display);
+  font-size: 98px;
+  line-height: 1;
+  color: var(--white);
+}
+.contact-info {
+  display: grid;
+  grid-template-columns: 367px 505px 1fr;
+  margin-top: 85px;
+}
+.contact-info dt {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+  color: color-mix(in srgb, var(--white) 72%, transparent);  /* 값(흰색)보다 한 단계 흐리게 */
+}
+.contact-info dd {
+  margin-top: 14px;
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+/* ----- Section 5 : Interaction ----- */
+/* 섹션을 화면에 고정해 두고, 스크롤하는 동안 색이 바닥에서 꼭대기까지 차오름 (js/main.js가 --level 0% → 100%) */
+.contact {
+  --level: 100%;           /* JS 없을 때 = 다 찬 상태 */
+  position: relative;      /* 바탕은 body(스노우 + 입자감) 그대로, 위에 색이 차오름 */
+}
+.contact-inner { position: relative; z-index: 1; }
+.contact-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  height: var(--level);
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--water) 30%, var(--sub2)) 0%,   /* 수면부터 옅은 물색이 보이게 */
+    color-mix(in srgb, var(--water) 55%, var(--sub2)) 25%,
+    var(--water) 55%,          /* 글씨(이메일·연락처)가 있는 높이부터 물색 → 흰 글씨가 또렷 */
+    var(--water-deep) 100%);   /* 바닥 = 푸터 윗부분 색 → 이어짐 */
+  /* 수면: 낮고 긴 물결선(높이 약 12px, 파장 900px). 윗부분 40px만 물결 모양, 아래는 꽉 채움.
+     (SVG 안에 blur를 넣으면 타일 이음새에 틈이 생겨서 넣지 않음) */
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='40' viewBox='0 0 900 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q225 10 450 22 T900 22 V40 H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--wave), linear-gradient(#000, #000);
+  mask-image: var(--wave), linear-gradient(#000, #000);
+  -webkit-mask-size: 900px 40px, 100% calc(100% - 39px);
+  mask-size: 900px 40px, 100% calc(100% - 39px);
+  -webkit-mask-position: 0 0, 0 39px;
+  mask-position: 0 0, 0 39px;
+  -webkit-mask-repeat: repeat-x, no-repeat;
+  mask-repeat: repeat-x, no-repeat;
+  animation: water-surface 32s linear infinite;
+}
+/* 뒤쪽 물결: 조금 더 높고 옅게, 반대 방향으로 더 천천히 → 물의 깊이감 */
+.contact-fill--back {
+  height: calc(var(--level) + 14px);
+  opacity: .45;
+  -webkit-mask-size: 1300px 40px, 100% calc(100% - 39px);
+  mask-size: 1300px 40px, 100% calc(100% - 39px);
+  animation: water-surface-back 46s linear infinite;
+}
+@keyframes water-surface {
+  from { -webkit-mask-position: 0 0, 0 39px; mask-position: 0 0, 0 39px; }
+  to   { -webkit-mask-position: 900px 0, 0 39px; mask-position: 900px 0, 0 39px; }
+}
+@keyframes water-surface-back {
+  from { -webkit-mask-position: 1300px 0, 0 39px; mask-position: 1300px 0, 0 39px; }
+  to   { -webkit-mask-position: 0 0, 0 39px; mask-position: 0 0, 0 39px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-fill { animation: none; }
+}
+.js .contact {
+  height: 220vh;           /* 고정된 채로 스크롤할 거리 */
+  padding: 0;
+}
+.js .contact-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding-top: 30vh;       /* 시안 비율(318 / 1057)과 맞춤 */
+  overflow: hidden;
+}
+/* 이메일: 누르면 복사 (밑줄 없음) */
+.js-copy { cursor: pointer; }
+/* 복사 알림: 화면 아래 가운데에 잠깐 떴다 사라짐 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  z-index: 200;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--sub3) 30%, transparent);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--point);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 16px);
+  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+}
+.toast.is-show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity .3s ease, transform .3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast { transition: none; }
+}
+
+/* ===== Section 6 : Footer ===== */
+/* Contact 끝 색(청록빛 물색)에서 이어져, 아래로 갈수록 살짝 깊어짐 */
+.footer {
+  position: relative;
+  overflow: hidden;
+  /* 화면 한 장을 꽉 채움(1920×1080 기준 1080px). 내용은 바닥 쪽에 붙임 */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  margin-top: -2px;        /* Contact와 2px 겹쳐서, 화면 배율에 따라 경계에 생기는 밝은 1px 틈을 덮음 */
+  padding: 0 var(--gutter) 43px;
+  background: linear-gradient(to bottom, var(--water-deep), color-mix(in srgb, var(--water-deep) 90%, var(--text)));
+  color: var(--white);
+}
+/* 위 섹션들과 같은 그리드(Works 카드·Skills 카드 폭 1435px)에 맞춰 가운데 정렬 */
+.footer-inner {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;   /* LEEDAYE 크기를 이 폭에 비례시킴 */
+  width: 100%;
+  max-width: var(--grid);
+  margin: 0 auto;
+  text-align: center;
+}
+.footer-txt {
+  font-size: 18px;
+  line-height: 1.2;
+  text-align: left;        /* 그리드 왼쪽 끝(= LEEDAYE의 L 왼쪽)에 맞춤 */
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 24.11cqw;     /* 글자 양 끝이 그리드 양 끝에 맞는 크기 (1435px일 때 346px) */
+  line-height: 1;
+  transform: translateX(-0.06em);  /* Righteous는 글자 왼쪽 여백이 더 넓어서, 잉크 기준으로 가운데 맞춤 */
+}
+
+/* ----- Section 6 : Interaction ----- */
+/* 물결: WebGL canvas가 배경과 글자를 그리고 마우스를 따라 굴절시킴 (js/main.js, hilowave 방식) */
+.footer-water {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;              /* WebGL 준비되면(.has-water) 보임. 안 되면 CSS 배경 그대로 */
+  transition: opacity .6s ease;
+}
+.footer.has-water .footer-water { opacity: 1; }
+.footer-inner { pointer-events: none; }  /* 글자 위에서도 마우스 물결이 생기도록 */
+/* WebGL이 글자까지 그려서 물결에 같이 휘게 함 → 실제 글자는 화면 읽기용으로만 남기고 투명하게 */
+.footer.has-water .footer-inner { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .footer-water { display: none; }
+}
+
+/* ==========================================================================
+   ===== Responsive =====
+   시안은 1920 데스크톱만 있어서 태블릿·모바일 레이아웃은 Claude가 잡음.
+   기준: 노트북 ≤1440 · 태블릿 ≤1024 · 휴대폰 ≤767 · 작은 휴대폰 ≤374
+   ========================================================================== */
+
+/* ----- 노트북 (≤1439, 1440 이상은 시안 그대로) ----- */
+@media (max-width: 1439px) {
+  :root { --gutter: 48px; }
+  .header { padding: 0 64px 0 56px; }
+  .sec-title { font-size: 80px; }
+  .contact-mail { font-size: clamp(56px, 6.6vw, 98px); }
+  .contact-info { grid-template-columns: 1.1fr 1.4fr 1.5fr; }
+  .skills-list { gap: 36px; }
+  .skill-name { font-size: 24px; }
+  .skill-pct { font-size: 18px; }
+  .works-tabs button { font-size: 26px; }
+  .work-title { font-size: 28px; }
+}
+
+/* ----- 태블릿 (≤1024) ----- */
+@media (max-width: 1024px) {
+  :root { --gutter: 40px; --header-h: 72px; }
+
+  /* Header */
+  .header { padding: 0 var(--gutter); }
+  .logo { font-size: 26px; }
+  .gnb ul { gap: 24px; }
+  .gnb a { font-size: 20px; }
+  .gnb .btn-cta { padding: 7px 20px 8px; }
+
+  /* Common */
+  .sec-title { font-size: 64px; }
+
+  /* Section 1 : Hero (화면 한 장 높이, 문장은 위쪽 1/3 지점) */
+  .hero { height: auto; min-height: max(640px, 100svh); }
+  .hero-inner { padding: max(200px, 32svh) var(--gutter) 0; }
+  .hero-sub { font-size: 15px; gap: 14px; }
+  .hero-sub span + span { gap: 14px; }
+  .hero-txt { margin-top: 26px; font-size: clamp(26px, 5.2vw, 48px); }
+
+  /* Section 2 : About */
+  .about-list li { grid-template-columns: 96px 1fr; padding-right: 16px; }
+  .about-list time { font-size: 19px; }
+  .about-item strong { font-size: 24px; }
+  .about-item p { font-size: 16px; }
+  .about-head .en { font-size: 26px; }
+  .about-head .ko { font-size: 16px; }
+
+  /* Section 3 : Skills (5칸 → 3칸) */
+  .skills { padding-top: 160px; padding-bottom: 200px; }
+  .skills-card { padding: 48px 36px 52px; }
+  .skills-title { font-size: 32px; }
+  .skills-list { grid-template-columns: repeat(3, 1fr); gap: 40px 36px; margin-top: 40px; }
+  .skill-name { font-size: 24px; }
+  .skill-pct { font-size: 18px; }
+  .skill-bar { height: 12px; margin-top: 14px; }
+
+  /* Section 4 : Works (한 화면에 2장) */
+  .works { padding-top: 96px; padding-bottom: 200px; }
+  .works-tabs { gap: 20px; }
+  .works-tabs button { font-size: 22px; }
+  .works-list { gap: 24px; margin-top: 48px; }
+  .works-list > .work { flex-basis: calc((100% - 24px) / 2); }
+  .work-cat { margin-top: 28px; font-size: 16px; }
+  .work-title { font-size: 26px; }
+  .work-date { margin-top: 16px; font-size: 17px; }
+  .work-tags li { font-size: 14px; }
+  .works-nav { margin-top: 36px; gap: 28px; }
+  .works-arrows button { width: 48px; height: 48px; }
+
+  /* Works 상세 팝업 */
+  .work-modal { width: calc(100% - 48px); }
+  .work-modal-box { gap: 40px; padding: 64px 40px 48px; }
+  .work-modal-title { font-size: 36px; }
+
+  /* Section 5 : Contact */
+  .js .contact-sticky { padding-top: 26vh; }
+  .contact-info { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 56px; margin-top: 56px; }
+  .contact-info dt { font-size: 16px; }
+  .contact-info dd { font-size: 22px; }
+
+  /* Section 6 : Footer */
+  .footer { min-height: 80svh; padding-bottom: 32px; }
+  .footer-txt { font-size: 16px; }
+}
+
+/* 팝업: 좁아지면 위(썸네일) · 아래(정보) 한 줄로 */
+@media (max-width: 900px) {
+  .work-modal-box { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+  .work-modal-media { order: -1; }
+  .work-modal-thumb, .work-modal-media.is-gallery .work-modal-thumb { aspect-ratio: 4 / 3; }
+}
+
+/* ----- 휴대폰 (≤767) ----- */
+@media (max-width: 767px) {
+  :root { --gutter: 20px; --header-h: 60px; }
+
+  /* Header: 메뉴 3개는 그대로 두고 작게 */
+  .logo { font-size: 20px; }
+  .gnb ul { gap: 16px; }
+  .gnb a { font-size: 15px; }
+  .gnb .btn-cta { padding: 6px 14px 7px; }
+  .gnb a:not(.btn-cta)::after { bottom: -4px; }
+
+  /* Common */
+  .sec-title { font-size: 48px; }
+
+  /* Section 1 : Hero */
+  .hero-inner { padding-top: max(180px, 30svh); }
+  .hero-sub { font-size: 12px; gap: 10px; letter-spacing: .16em; }
+  .hero-sub span + span { gap: 10px; }
+  .hero-sub span + span::before { width: 4px; height: 4px; }
+  .hero-txt { margin-top: 20px; font-size: clamp(24px, 6.6vw, 30px); line-height: 1.5; }
+
+  /* Section 2 : About (날짜 칸을 좁히고 글자를 줄여 한 화면에) */
+  .js .about-panels { margin-top: 36px; }
+  .about-head { gap: 10px; padding-bottom: 14px; }
+  .about-head .en { font-size: 20px; }
+  .about-head .ko { font-size: 13px; gap: 10px; }
+  .about-list li { grid-template-columns: 64px 1fr; padding: 21px 4px 16px 36px; }
+  .about-list time { padding-top: 8px; font-size: 14px; }
+  .about-item strong { font-size: 17px; line-height: 1.4; }
+  .about-item p { margin-top: 4px; font-size: 13px; }
+
+  /* Section 3 : Skills (한 줄에 하나) */
+  .skills { padding-top: 120px; padding-bottom: 140px; }
+  .skills-card { padding: 32px 22px 36px; }
+  .skills-title { font-size: 24px; }
+  .skills-list { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
+  .skill-name { font-size: 18px; }
+  .skill-pct { font-size: 15px; }
+  .skill-bar { height: 10px; margin-top: 10px; }
+
+  /* Section 4 : Works (한 장 + 다음 카드가 살짝 보이게) */
+  .works { padding-top: 80px; padding-bottom: 120px; }
+  .works-head { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .works-tabs { flex-wrap: wrap; gap: 10px 16px; margin-bottom: 0; }
+  .works-tabs button { font-size: 15px; }
+  .works-list { gap: 16px; margin-top: 32px; }
+  .works-list > .work { flex-basis: 84%; }
+  .work-cat { margin-top: 18px; font-size: 13px; }
+  .work-title { margin-top: 8px; font-size: 21px; }
+  .work-date { margin-top: 10px; font-size: 14px; }
+  .work-tags { margin-top: 12px; gap: 6px; }
+  .work-tags li { padding: 4px 10px; font-size: 12px; }
+  .work-more { bottom: 14px; padding: 9px 16px; font-size: 14px; }
+  .works-nav { margin-top: 28px; gap: 20px; }
+  .works-arrows { gap: 8px; }
+  .works-arrows button { width: 42px; height: 42px; }
+  .works-arrows svg { width: 18px; height: 18px; }
+
+  /* Works 상세 팝업 */
+  .work-modal { width: calc(100% - 24px); max-height: calc(100svh - 24px); border-radius: 16px; }
+  .work-modal-box { max-height: calc(100svh - 24px); gap: 22px; padding: 56px 20px 28px; }
+  .work-modal-close { top: 10px; right: 10px; width: 40px; height: 40px; }
+  .work-modal-close svg { width: 18px; height: 18px; }
+  .work-modal-cat { font-size: 14px; }
+  .work-modal-title { margin-top: 8px; font-size: 28px; }
+  .work-modal-spec { margin-top: 22px; }
+  .work-modal-spec > div { grid-template-columns: 64px 1fr; gap: 10px; padding: 14px 0; }
+  .work-modal-spec dt { font-size: 14px; }
+  .work-modal-spec dd { font-size: 16px; }
+  .wm-tool-list li { padding: 5px 11px; font-size: 13px; }
+  .work-modal-links { margin-top: 24px; gap: 8px; }
+  .work-modal-btn { padding: 12px 18px; font-size: 15px; }
+  .work-modal-gallery { gap: 8px; margin-top: 10px; }
+  .work-modal-gallery button { width: 60px; }
+
+  /* Section 5 : Contact (정보는 세로로) */
+  .js .contact-sticky { padding-top: 24svh; }
+  .contact-sub { font-size: 13px; gap: 8px; }
+  .contact-sub .spark { width: 14px; height: 14px; }
+  .contact-mail { margin-top: 18px; font-size: clamp(26px, 7.6vw, 56px); }
+  .contact-info { grid-template-columns: 1fr; gap: 22px; margin-top: 40px; }
+  .contact-info dt { font-size: 13px; }
+  .contact-info dd { margin-top: 6px; font-size: 18px; }
+  .toast { bottom: 24px; max-width: calc(100% - 32px); padding: 12px 20px; font-size: 15px; }
+
+  /* Section 6 : Footer */
+  .footer { min-height: 60svh; padding-bottom: 24px; }
+  .footer-txt { font-size: 13px; }
+}
+
+/* ----- 작은 휴대폰 (≤374) ----- */
+@media (max-width: 374px) {
+  :root { --gutter: 16px; }
+  .logo { font-size: 18px; }
+  .gnb ul { gap: 12px; }
+  .gnb a { font-size: 14px; }
+  .gnb .btn-cta { padding: 6px 12px 7px; }
+  .sec-title { font-size: 42px; }
+  .about-list li { grid-template-columns: 58px 1fr; }
+}

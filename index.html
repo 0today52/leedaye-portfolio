@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEE DAYE | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h1 class="logo"><a href="#">LEE DAYE</a></h1>
+    <nav class="gnb">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#works">Works</a></li>
+        <li><a href="#contact" class="btn-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Section 1 : Hero -->
+  <section class="hero">
+    <!-- 숨 쉬는 배경 (색 번짐) -->
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="hero-sub"><span>LEE DAYE</span><span>WEB DESIGNER</span></p>
+      <p class="hero-txt">
+        <span class="line1">반죽에 물이 스며들 듯,</span>
+        <span class="line2">사용자의 마음에</span>
+        <span class="line3"><span class="soak">스며드는</span> 디자인을 빚습니다</span>
+      </p>
+      <!-- 세로선 (JS 없을 때) -->
+      <span class="hero-line" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- 히어로 → About으로 이어지는 세로선 (스크롤하면 채워짐) -->
+  <div class="flow-line" aria-hidden="true"><span class="flow-fill"></span></div>
+
+  <!-- Section 2 : About (2-1 Education → 2-2 Certificate, 스크롤하면 내용만 교체) -->
+  <section class="about" id="about">
+    <div class="about-sticky">
+      <h2 class="sec-title">About</h2>
+      <div class="about-panels">
+        <div class="about-block is-active">
+          <h3 class="about-head">
+            <span class="en">EDUCATION</span>
+            <span class="ko">학력 및 훈련</span>
+          </h3>
+          <ul class="about-list">
+            <li>
+              <time datetime="2026-11">2026.11</time>
+              <div class="about-item">
+                <strong>GAM 3기 과정 수료</strong>
+                <p>어도비</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-08">2026.08</time>
+              <div class="about-item">
+                <strong>AI 융합 디자인 콘텐츠 창업과정 수료</strong>
+                <p>대전새일센터</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2025-09">2025.09</time>
+              <div class="about-item">
+                <strong>Chat GPT &amp; AI를 활용한<br>UI/UX 반응형 웹퍼블리셔 양성과정 수료</strong>
+                <p>SBS 아카데미 컴퓨터 아트 학원</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2021-02">2021.02</time>
+              <div class="about-item">
+                <strong>제과제빵과 졸업</strong>
+                <p>우송정보대</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="about-block">
+          <h3 class="about-head">
+            <span class="en">CERTIFICATE</span>
+            <span class="ko">자격증</span>
+          </h3>
+          <ul class="about-list">
+            <li>
+              <time datetime="2026-04">2026.04</time>
+              <div class="about-item">
+                <strong>웹디자인기능사(필기)</strong>
+                <p>한국산업인력공단</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2025-02">2025.02</time>
+              <div class="about-item">
+                <strong>ACP Photoshop</strong>
+                <p>Adobe</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2025-02">2025.02</time>
+              <div class="about-item">
+                <strong>ACP Illustrator</strong>
+                <p>Adobe</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 : Skills -->
+  <section class="skills" id="skills">
+    <div class="skills-card">
+      <h2 class="skills-title">SKILLS</h2>
+      <ul class="skills-list">
+        <li class="skill" style="--val: 85%">
+          <span class="skill-name">Photoshop</span>
+          <span class="skill-pct">85%</span>
+          <span class="skill-bar" aria-hidden="true"><span></span></span>
+        </li>
+        <li class="skill" style="--val: 90%">
+          <span class="skill-name">Illustrator</span>
+          <span class="skill-pct">90%</span>
+          <span class="skill-bar" aria-hidden="true"><span></span></span>
+        </li>
+        <li class="skill" style="--val: 80%">
+          <span class="skill-name">Figma</span>
+          <span class="skill-pct">80%</span>
+          <span class="skill-bar" aria-hidden="true"><span></span></span>
+        </li>
+        <li class="skill" style="--val: 65%">
+          <span class="skill-name">Premiere</span>
+          <span class="skill-pct">65%</span>
+          <span class="skill-bar" aria-hidden="true"><span></span></span>
+        </li>
+        <li class="skill" style="--val: 90%">
+          <span class="skill-name">Procreate</span>
+          <span class="skill-pct">90%</span>
+          <span class="skill-bar" aria-hidden="true"><span></span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 4 : Works
+       카드를 누르면 새 탭 대신 상세 팝업(.work-modal)이 뜸 (JS 없으면 링크로 바로 이동)
+       팝업 내용: 분류 · 작품명 · 기간 · 기여도 · 사용 툴 · 웹페이지(+ 있으면 프로세스) 링크 + 오른쪽 썸네일
+       data-contribution="40%" 또는 "100% 개인 작업" / data-tools="Figma, Claude Code" (쉼표로 구분)
+       data-gallery="a.jpg | b.jpg" 를 넣으면 오른쪽이 이미지 여러 장(작은 썸네일로 넘김)으로 바뀜, 링크 없는 작업은 href="#"
+       data-link-label="디자인 보기 (PDF)" 로 웹페이지 버튼 글자를, data-process-label 로 프로세스 버튼 글자를 바꿀 수 있음
+       data-app="https://..." 를 넣으면 「앱 보기」 버튼, data-process 는 「프로세스 페이지 보기」 버튼이 생김 -->
+  <section class="works" id="works">
+    <div class="works-head">
+      <h2 class="sec-title">Works</h2>
+      <ul class="works-tabs">
+        <li><button type="button" class="is-active" data-filter="all" aria-pressed="true">All</button></li>
+        <li><button type="button" data-filter="team" aria-pressed="false">Team Project</button></li>
+        <li><button type="button" data-filter="redesign" aria-pressed="false">Redesign</button></li>
+        <li><button type="button" data-filter="collection" aria-pressed="false">Collection</button></li>
+      </ul>
+    </div>
+    <ul class="works-list">
+        <li class="work" data-category="team" data-contribution="70%" data-tools="Figma, Claude Code, VS Code" data-app="https://0today52.github.io/qpit-app/">
+          <a href="https://0today52.github.io/qpit-landing/" class="work-link" target="_blank" rel="noopener">
+            <div class="work-thumb"><img src="img/works/qpit.png" alt="큐핏 랜딩 페이지 메인 화면, 휴대폰 속 큐핏 앱 홈 화면과 컬러 팔레트" loading="lazy"><span class="work-more" aria-hidden="true">상세정보 보기</span></div>
+            <p class="work-cat">Team Project</p>
+            <h3 class="work-title">큐핏 (Q-Pit)</h3>
+            <p class="work-date">2026.11.03. ~ 11.18.</p>
+            <ul class="work-tags" aria-label="맡은 역할">
+              <li>UI 디자인</li>
+              <li>바이브코딩</li>
+            </ul>
+          </a>
+        </li>
+        <li class="work" data-category="collection" data-contribution="100% 개인 작업" data-tools="Claude Code">
+          <a href="https://deluxe-bubblegum-543bc1.netlify.app/#concept" class="work-link" target="_blank" rel="noopener">
+            <div class="work-thumb"><img src="img/works/colorflow.png" alt="color—flow 컬러 매거진 메인 화면과 추천 팔레트" loading="lazy"><span class="work-more" aria-hidden="true">상세정보 보기</span></div>
+            <p class="work-cat">Collection</p>
+            <h3 class="work-title">color—flow</h3>
+            <p class="work-date">2026.10.30. ~ 11.02.</p>
+            <ul class="work-tags" aria-label="맡은 역할">
+              <li>기획</li>
+              <li>바이브코딩</li>
+            </ul>
+          </a>
+        </li>
+        <li class="work" data-category="redesign" data-contribution="100% 개인 작업" data-tools="Figma, Claude Code, Photoshop">
+          <a href="https://0today52.github.io/cs-website/" class="work-link" target="_blank" rel="noopener">
+            <div class="work-thumb"><img src="img/works/cs.png" alt="C&amp;S (주)시엔에스 리디자인 웹사이트 메인 화면과 컬러 팔레트" loading="lazy"><span class="work-more" aria-hidden="true">상세정보 보기</span></div>
+            <p class="work-cat">Redesign</p>
+            <h3 class="work-title">C&amp;S</h3>
+            <p class="work-date">2026.07.20. ~ 08.01.</p>
+            <ul class="work-tags" aria-label="맡은 역할">
+              <li>UI 디자인</li>
+              <li>바이브코딩</li>
+            </ul>
+          </a>
+        </li>
+        <li class="work" data-category="collection" data-contribution="100% 개인 작업" data-tools="Photoshop"
+            data-gallery="img/works/drink-1.jpg | img/works/drink-2.jpg | img/works/drink-3.jpg">
+          <a href="#" class="work-link">
+            <div class="work-thumb"><img src="img/works/drink-1.jpg" alt="창문에 붙은 Tangerine Yogurt 음료 포스터 목업" loading="lazy" style="object-position: 55% 50%"><span class="work-more" aria-hidden="true">상세정보 보기</span></div>
+            <p class="work-cat">Collection</p>
+            <h3 class="work-title">Tangerine Yogurt</h3>
+            <ul class="work-tags" aria-label="맡은 역할">
+              <li>포스터 디자인</li>
+            </ul>
+          </a>
+        </li>
+        <li class="work" data-category="redesign" data-contribution="100% 개인 작업" data-tools="Illustrator, Photoshop, Figma"
+            data-link-label="디자인 보기 (PDF)">
+          <a href="https://0today52.github.io/lacobet-design/%EB%9D%BC%EC%BD%94%EB%A5%B4%EB%B2%B3_%EB%A6%AC%EB%94%94%EC%9E%90%EC%9D%B8.pdf" class="work-link" target="_blank" rel="noopener">
+            <div class="work-thumb"><img src="img/works/lacobet.png" alt="라코르벳(LA CORVETTE) 쇼핑몰 리디자인 메인 화면과 컬러 팔레트" loading="lazy"><span class="work-more" aria-hidden="true">상세정보 보기</span></div>
+            <p class="work-cat">Redesign</p>
+            <h3 class="work-title">라코르벳</h3>
+            <p class="work-date">2025.10.01. ~ 10.20.</p>
+            <ul class="work-tags" aria-label="맡은 역할">
+              <li>UI 디자인</li>
+            </ul>
+          </a>
+        </li>
+        <li class="work" data-category="redesign" data-contribution="100% 개인 작업" data-tools="Illustrator, Photoshop, Figma"
+            data-link-label="디자인 보기 (PDF)">
+          <a href="https://0today52.github.io/119reo/119reo_%EB%A6%AC%EB%94%94%EC%9E%90%EC%9D%B8.pdf" class="work-link" target="_blank" rel="noopener">
+            <div class="work-thumb"><img src="img/works/119reo.jpg" alt="태블릿 화면에 띄운 119REO 쇼핑몰 리디자인 메인 화면" loading="lazy" style="object-position: 60% 50%"><span class="work-more" aria-hidden="true">상세정보 보기</span></div>
+            <p class="work-cat">Redesign</p>
+            <h3 class="work-title">119REO</h3>
+            <p class="work-date">2025.08. ~ 09.</p>
+            <ul class="work-tags" aria-label="맡은 역할">
+              <li>UI 디자인</li>
+            </ul>
+          </a>
+        </li>
+        <li class="work" data-category="redesign" data-contribution="100% 개인 작업" data-tools="Illustrator, Photoshop, Figma"
+            data-link-label="디자인 보기 (PDF)"
+            data-process="https://0today52.github.io/idealkorea-redesign/%EC%95%84%EC%9D%B4%EB%94%9C_%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4.pdf"
+            data-process-label="프로세스 보기 (PDF)">
+          <a href="https://0today52.github.io/idealkorea-redesign/%EC%95%84%EC%9D%B4%EB%94%9C_%EB%A6%AC%EB%94%94%EC%9E%90%EC%9D%B8.pdf" class="work-link" target="_blank" rel="noopener">
+            <div class="work-thumb"><img src="img/works/idealkorea.jpg" alt="노트북 화면에 띄운 아이딜코리아 웹사이트 리디자인 메인 화면" loading="lazy"><span class="work-more" aria-hidden="true">상세정보 보기</span></div>
+            <p class="work-cat">Redesign</p>
+            <h3 class="work-title">아이딜코리아</h3>
+            <p class="work-date">2025.07. ~ 08.</p>
+            <ul class="work-tags" aria-label="맡은 역할">
+              <li>UI 디자인</li>
+            </ul>
+          </a>
+        </li>
+        <li class="work" data-category="redesign" data-contribution="100% 개인 작업" data-tools="Illustrator, Photoshop, Figma"
+            data-link-label="디자인 보기 (PDF)"
+            data-process="https://0today52.github.io/bhc-redesign/bhc%EC%B9%98%ED%82%A8_%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4.pdf"
+            data-process-label="프로세스 보기 (PDF)">
+          <a href="https://0today52.github.io/bhc-redesign/bhc%EC%B9%98%ED%82%A8_%EB%A6%AC%EB%94%94%EC%9E%90%EC%9D%B8.pdf" class="work-link" target="_blank" rel="noopener">
+            <div class="work-thumb"><img src="img/works/bhc.jpg" alt="태블릿 화면에 띄운 bhc치킨 웹사이트 리디자인 메인 화면" loading="lazy" style="object-position: 45% 50%"><span class="work-more" aria-hidden="true">상세정보 보기</span></div>
+            <p class="work-cat">Redesign</p>
+            <h3 class="work-title">bhc치킨</h3>
+            <p class="work-date">2025.06. ~ 07.</p>
+            <ul class="work-tags" aria-label="맡은 역할">
+              <li>UI 디자인</li>
+            </ul>
+          </a>
+        </li>
+        <li class="work" data-category="team" data-contribution="80%" data-tools="Illustrator, Photoshop, Figma"
+            data-link-label="프로세스 보기 (PDF)">
+          <a href="https://0today52.github.io/picook/picook_%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4.pdf" class="work-link" target="_blank" rel="noopener">
+            <div class="work-thumb"><img src="img/works/picook.png" alt="Picook 레시피 기반 장보기 앱 로고와 앱 화면, 컬러 팔레트" loading="lazy"><span class="work-more" aria-hidden="true">상세정보 보기</span></div>
+            <p class="work-cat">Team Project</p>
+            <h3 class="work-title">Picook</h3>
+            <p class="work-date">2025.06. ~ 07.</p>
+            <ul class="work-tags" aria-label="맡은 역할">
+              <li>UX 리서치</li>
+              <li>UI 디자인</li>
+              <li>브랜딩</li>
+            </ul>
+          </a>
+        </li>
+    </ul>
+    <!-- 스와이퍼 조작: 진행 막대 + 이전/다음 (카드가 3장보다 많을 때만 보임) -->
+    <div class="works-nav" hidden>
+      <div class="works-progress" aria-hidden="true"><span></span></div>
+      <div class="works-arrows">
+        <button type="button" class="works-prev" aria-label="이전 작업 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="works-next" aria-label="다음 작업 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5 : Contact -->
+  <section class="contact" id="contact">
+    <div class="contact-sticky">
+      <!-- 스크롤하면 아래에서 차오르는 색 -->
+      <div class="contact-fill contact-fill--back" aria-hidden="true"></div>
+      <div class="contact-fill" aria-hidden="true"></div>
+      <div class="contact-inner">
+        <p class="contact-sub">
+          <svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C10.8 5.6 14.4 9.2 20 10C14.4 10.8 10.8 14.4 10 20C9.2 14.4 5.6 10.8 0 10C5.6 9.2 9.2 5.6 10 0Z"/></svg>
+          새로운 프로젝트와 팀을 기다리고 있어요
+        </p>
+        <a class="contact-mail js-copy" href="mailto:0today52@gmail.com" data-copy="0today52@gmail.com">[0today52@gmail.com]</a>
+        <dl class="contact-info">
+          <div>
+            <dt>NAME</dt>
+            <dd>이다예</dd>
+          </div>
+          <div>
+            <dt>PHONE</dt>
+            <dd><a href="tel:010-5877-2517">010-5877-2517</a></dd>
+          </div>
+          <div>
+            <dt>GITHUB</dt>
+            <dd><a href="https://github.com/0today52" target="_blank" rel="noopener">github.com/0today52</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6 : Footer -->
+  <footer class="footer">
+    <!-- 마우스를 따라 배경이 물처럼 굴절되는 물결 (WebGL) -->
+    <canvas class="footer-water" aria-hidden="true"></canvas>
+    <div class="footer-inner">
+      <p class="footer-txt">스며든 자리에 잔잔한 물결을 남깁니다</p>
+      <p class="footer-logo" aria-label="LEE DAYE">LEEDAYE</p>
+    </div>
+  </footer>
+
+  <!-- 이메일 복사 알림 -->
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Works 상세 팝업 : 카드를 누르면 JS가 내용을 채워서 띄움 (왼쪽 정보 + 오른쪽 썸네일) -->
+  <dialog class="work-modal" aria-labelledby="work-modal-title">
+    <div class="work-modal-box">
+      <button type="button" class="work-modal-close" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div class="work-modal-info">
+        <p class="work-modal-cat"></p>
+        <h3 class="work-modal-title" id="work-modal-title"></h3>
+        <dl class="work-modal-spec">
+          <div><dt>기간</dt><dd class="wm-date"></dd></div>
+          <div><dt>기여도</dt><dd class="wm-contrib"></dd></div>
+          <div><dt>사용 툴</dt><dd class="wm-tools"></dd></div>
+        </dl>
+        <div class="work-modal-links">
+          <a class="work-modal-btn wm-web" href="#" target="_blank" rel="noopener">웹페이지 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+          <a class="work-modal-btn work-modal-btn--line wm-app" href="#" target="_blank" rel="noopener">앱 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+          <a class="work-modal-btn work-modal-btn--line wm-process" href="#" target="_blank" rel="noopener">프로세스 페이지 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+        </div>
+      </div>
+      <div class="work-modal-media">
+        <figure class="work-modal-thumb"><img src="" alt=""></figure>
+        <!-- 이미지가 여러 장인 작업만: 작은 썸네일을 누르면 위 큰 이미지가 바뀜 -->
+        <div class="work-modal-gallery" role="group" aria-label="이미지 넘겨보기" hidden></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

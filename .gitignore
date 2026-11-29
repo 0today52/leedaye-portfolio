@@ -1,0 +1,18 @@
+# 사이트에 필요한 파일만 올림 (index.html, css, js, img/works의 웹용 이미지)
+# 시안 · 스크린샷 · 원본 큰 이미지 · 작업 메모는 컴퓨터에만 보관
+
+# 작업 메모
+CLAUDE.md
+작업기록.md
+.claude/
+
+# 시안 · 팔레트 · 스크린샷 · 원본 (img 바로 아래 전부)
+/img/*
+!/img/works/
+
+# img/works 안의 원본 (사이트는 줄인 사본을 씀)
+/img/works/bhc치킨.png
+/img/works/포스터1.png
+/img/works/포스터2.png
+/img/works/아이딜코리아.jpg
+/img/works/음료포스터.png
