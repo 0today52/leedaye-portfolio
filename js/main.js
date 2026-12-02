@@ -620,6 +620,30 @@
   update();
 })();
 
+/* 위로 가기 : 히어로(화면 60%)를 지나면 나타나고, 누르면 맨 위로 부드럽게 이동 */
+(function () {
+  var btn = document.querySelector('.to-top');
+  if (!btn) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    btn.classList.toggle('is-show', window.scrollY > window.innerHeight * 0.6);
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    btn.blur();
+  });
+})();
+
 /* 3) 푸터가 화면에 30% 이상 들어오면 헤더 숨김, 다시 올라가면 보임 */
 (function () {
   var header = document.querySelector('.header');
